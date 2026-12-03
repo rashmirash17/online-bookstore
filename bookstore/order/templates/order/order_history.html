@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>Order History</h2>
+    </div>
+</div>
+
+{% if orders %}
+<div class="mt-4">
+    {% for order in orders %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="card-title">Order #{{ order.id }}</h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge bg-info">{{ order.get_status_display }}</span>
+                </div>
+            </div>
+            <small class="text-muted">Placed on {{ order.created_at|date:"M d, Y H:i" }}</small>
+        </div>
+        <div class="card-body">
+            <h6>Items:</h6>
+            <ul class="list-group list-group-flush">
+                {% for item in order.items.all %}
+                <li class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <strong>{{ item.book.title }}</strong>
+                            <br>
+                            <small class="text-muted">₹{{ item.price }} x {{ item.quantity }}</small>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <strong>₹{{ item.subtotal }}</strong>
+                        </div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="row mt-3">
+                <div class="col-md-8"></div>
+                <div class="col-md-4">
+                    <p class="text-end"><strong>Total: ₹{{ order.total_price }}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info mt-4" role="alert">
+    You have not placed any orders yet. <a href="{% url 'books:home' %}" class="alert-link">Start shopping</a>
+</div>
+{% endif %}
+{% endblock %}

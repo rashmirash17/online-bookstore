@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Books{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>Manage Books</h2>
+    </div>
+</div>
+
+{% if books %}
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.get_category_display }}</td>
+                <td>₹{{ book.price }}</td>
+                <td>{{ book.stock }}</td>
+                <td>
+                    <a href="{% url 'books:book_detail' book.id %}" class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info" role="alert">
+    No books available.
+</div>
+{% endif %}
+{% endblock %}

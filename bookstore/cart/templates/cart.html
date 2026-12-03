@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Your Cart</h2>
+
+{% if items %}
+<table class="table align-middle">
+    <thead>
+        <tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.book.title }}</td>
+            <td>₹{{ item.book.price }}</td>
+            <td>
+                <form method="post" action="{% url 'cart:cart_update' item.id %}" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control form-control-sm" style="width:70px;">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+                </form>
+            </td>
+            <td>₹{{ item.subtotal }}</td>
+            <td><a href="{% url 'cart:cart_remove' item.id %}" class="btn btn-sm btn-outline-danger">Remove</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="text-end">
+    <h4>Total: ₹{{ cart.total_price }}</h4>
+    <form method="post" action="{% url 'order:checkout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-lg">Place Order</button>
+    </form>
+</div>
+
+{% else %}
+<p class="text-muted">Your cart is empty.</p>
+<a href="{% url 'books:home' %}" class="btn btn-primary">Browse books</a>
+{% endif %}
+{% endblock %}
